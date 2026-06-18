@@ -1,0 +1,97 @@
+.sky {
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(to top, #a6d8ff 0%, #b4ecff 60%, #ffffff 100%);
+  overflow: hidden;
+  position: relative;
+}
+
+.bird {
+  position: absolute;
+  top: 40%;
+  left: -10%;
+  width: 120px;
+  height: 80px;
+  animation: fly 10s linear infinite;
+}
+
+.body {
+  position: absolute;
+  width: 100px;
+  height: 60px;
+  background: #f4b742;
+  border-radius: 50px 50px 40px 40px;
+  top: 10px;
+  left: 10px;
+  box-shadow: inset -10px 0px 0px rgba(0, 0, 0, 0.08);
+}
+
+.wing {
+  position: absolute;
+  width: 60px;
+  height: 40px;
+  background: #f6d259;
+  border-radius: 45px 45px 30px 30px;
+  top: 5px;
+  transform-origin: top right;
+  animation: flap 0.8s ease-in-out infinite alternate;
+}
+
+.wing-left {
+  left: -30px;
+  transform-origin: top right;
+}
+
+.wing-right {
+  left: 40px;
+  transform-origin: top left;
+  animation-delay: 0.4s;
+}
+
+.eye {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: #2b2b2b;
+  border-radius: 50%;
+  top: 22px;
+  left: 70px;
+}
+
+.beak {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-top: 10px solid transparent;
+  border-bottom: 10px solid transparent;
+  border-left: 18px solid #ff9e3e;
+  top: 30px;
+  left: 100px;
+}
+
+@keyframes fly {
+  0% {
+    transform: translateX(0) translateY(0) scale(0.8);
+  }
+  25% {
+    transform: translateX(30vw) translateY(-10vh) scale(0.9);
+  }
+  50% {
+    transform: translateX(60vw) translateY(5vh) scale(1);
+  }
+  75% {
+    transform: translateX(90vw) translateY(-5vh) scale(0.95);
+  }
+  100% {
+    transform: translateX(110vw) translateY(0) scale(1);
+  }
+}
+
+@keyframes flap {
+  0% {
+    transform: rotate(25deg);
+  }
+  100% {
+    transform: rotate(-15deg);
+  }
+}
